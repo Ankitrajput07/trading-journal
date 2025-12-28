@@ -1,0 +1,57 @@
+:root {
+  /* =========================
+     COLOR PALETTE
+     ========================= */
+  
+  /* Primary Backgrounds */
+  --bg-app: #0f1115;       /* Deep dark background */
+  --bg-card: #181b21;      /* Slightly lighter for cards */
+  --bg-input: #232730;     /* Inputs / Active states */
+  --bg-hover: #2d323e;
+
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #52525b;
+
+  /* Brand / Action Colors */
+  --color-accent: #3b82f6; /* Bright Blue */
+  --color-accent-hover: #2563eb;
+  
+  /* Trading Status Colors */
+  --color-profit: #22c55e; /* Vibrant Green */
+  --color-loss: #ef4444;   /* Vibrant Red */
+  --color-neutral: #94a3b8;
+
+  /* Borders / Dividers */
+  --border-color: #2e3440;
+
+  /* =========================
+     TYPOGRAPHY
+     ========================= */
+  --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+
+  /* =========================
+     SPACING & LAYOUT
+     ========================= */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --header-height: 64px;
+  --max-content-width: 1200px;
+}

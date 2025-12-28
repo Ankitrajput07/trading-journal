@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeJournal - Settings</title>
+    <link rel="stylesheet" href="../styles/variables.css">
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/layout.css">
+    <style>
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            z-index: 1000;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container" id="app">
+        <!-- Header injected via JS -->
+
+        <main class="main-content">
+            <h2>Settings</h2>
+
+            <div style="display: grid; gap: var(--spacing-lg); margin-top: var(--spacing-lg);">
+
+                <!-- Data Management -->
+                <div
+                    style="background: var(--bg-card); padding: var(--spacing-lg); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                    <h3 style="margin-bottom: var(--spacing-md); color: var(--color-accent);">Data Management</h3>
+
+                    <div style="display: grid; gap: var(--spacing-md);">
+                        <div>
+                            <p
+                                style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--spacing-xs);">
+                                Backup your entire trading journal to a JSON file.</p>
+                            <button id="exportBtn"
+                                style="background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-primary); padding: 8px 16px; border-radius: var(--radius-sm); cursor: pointer;">
+                                📥 Export Data
+                            </button>
+                        </div>
+
+                        <div style="border-top: 1px solid var(--border-color); padding-top: var(--spacing-md);">
+                            <p
+                                style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--spacing-xs);">
+                                Restore data from a backup file (Overrides current data).</p>
+                            <input type="file" id="importInput" accept=".json" style="display: none;">
+                            <button id="importBtn"
+                                style="background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-primary); padding: 8px 16px; border-radius: var(--radius-sm); cursor: pointer;">
+                                📤 Import Data
+                            </button>
+                        </div>
+
+                        <div style="border-top: 1px solid var(--border-color); padding-top: var(--spacing-md);">
+                            <p
+                                style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--spacing-xs);">
+                                Need sample data for testing?</p>
+                            <button id="generateDemoBtn"
+                                style="background: rgba(59, 130, 246, 0.1); border: 1px solid var(--color-accent); color: var(--color-accent); padding: 8px 16px; border-radius: var(--radius-sm); cursor: pointer;">
+                                🎲 Generate Demo Data
+                            </button>
+                        </div>
+
+                        <div style="border-top: 1px solid var(--border-color); padding-top: var(--spacing-md);">
+                            <p
+                                style="font-size: var(--text-sm); color: var(--text-muted); margin-bottom: var(--spacing-xs);">
+                                High Risk Zone</p>
+                            <button id="clearDataBtn"
+                                style="background: rgba(239, 68, 68, 0.1); border: 1px solid var(--color-loss); color: var(--color-loss); padding: 8px 16px; border-radius: var(--radius-sm); cursor: pointer; transition: background 0.2s;">
+                                ⚠️ Clear All Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session -->
+                <div
+                    style="background: var(--bg-card); padding: var(--spacing-lg); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                    <h3 style="margin-bottom: var(--spacing-md); color: var(--text-primary);">Session</h3>
+                    <button id="logoutBtn"
+                        style="background: var(--color-loss); color: white; padding: 10px 20px; border-radius: var(--radius-sm); border: none; cursor: pointer;">
+                        Logout
+                    </button>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Security Modal -->
+    <div id="securityModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 style="color: var(--color-loss); margin-bottom: var(--spacing-md);">⚠️ Security Check</h3>
+            <p style="color: var(--text-secondary); margin-bottom: var(--spacing-md);">
+                This action is irreversible. All trading data will be permanently deleted.
+                <br><br>
+                Please enter your password to confirm.
+            </p>
+            <input type="password" id="securityPasswordInput" placeholder="Enter password"
+                style="width: 100%; padding: var(--spacing-sm); margin-bottom: var(--spacing-sm); background: var(--bg-input); border: 1px solid var(--border-color); color: white; border-radius: var(--radius-sm);">
+
+            <p id="securityErrorMsg"
+                style="color: var(--color-loss); font-size: var(--text-sm); display: none; margin-bottom: var(--spacing-sm);">
+                Incorrect Password</p>
+
+            <div
+                style="display: flex; justify-content: flex-end; gap: var(--spacing-sm); margin-top: var(--spacing-md);">
+                <button id="cancelClearBtn"
+                    style="background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary); padding: 8px 16px; border-radius: var(--radius-sm); cursor: pointer;">Cancel</button>
+                <button id="confirmClearBtn"
+                    style="background: var(--color-loss); border: none; color: white; padding: 8px 16px; border-radius: var(--radius-sm); cursor: pointer;">Confirm
+                    Wipe</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../main.js"></script>
+    <script type="module" src="./settings.js"></script>
+</body>
+
+</html>
